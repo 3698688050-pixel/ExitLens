@@ -1,60 +1,52 @@
-# ExitLens 0.9.0 Beta · Windows 11 出口监控
+<p align="center"><img src="docs/icon.png" width="80" height="80" alt="ExitLens"></p>
 
-在任务栏查看 Clash Verge Rev 主代理组的出口 IPv4、位置、风险评分和节点延迟。出口变化、命中本机名单或连续检测失败时，屏幕顶部会出现提醒。
+<h1 align="center">ExitLens</h1>
 
-**[下载 Windows 11 x64 绿色版](https://github.com/3698688050-pixel/ExitLens/releases/download/v0.9.0-beta/ExitLens-0.9.0-win64.zip)** · [版本说明与 SHA-256 校验值](https://github.com/3698688050-pixel/ExitLens/releases/tag/v0.9.0-beta)
+<p align="center">在 Windows 11 任务栏查看 Clash Verge Rev 的出口 IPv4，检测到地址变化时置顶提醒。</p>
 
-解压后先启动 Clash Verge Rev，再运行 `ExitLens.exe`。升级前请先退出旧版。本次预发布程序尚未做代码签名。
+<p align="center"><strong><a href="https://github.com/3698688050-pixel/ExitLens/releases/download/v0.9.0-beta/ExitLens-0.9.0-win64.zip">下载 Windows x64 绿色版</a></strong> · <a href="https://github.com/3698688050-pixel/ExitLens/releases/tag/v0.9.0-beta">0.9.0 Beta 发布说明</a> · <a href="docs/guide.md">使用指南</a> · <a href="docs/troubleshooting.md">故障排查</a></p>
 
-## 界面预览
+## 先看出口，再看延迟
 
-以下预览使用测试地址。深色示例的评分有效，浅色示例中评分已过期，右侧延迟仍来自 Clash 历史记录。
+ExitLens 会核对 ipify 的 IPv4 检测请求是否经过所选代理组。核实后，任务栏先显示出口 IP，再补充位置、网络类型和风险评分。顶部提醒只通知你，不会断网或修改 Clash 分流规则。
 
-![深色任务栏，风险分 20](docs/taskbar-dark.png)
+| 任务栏预览 | 怎么读 |
+| --- | --- |
+| ![深色任务栏，绿点、风险分 20、延迟 128 ms](docs/taskbar-dark.png) | 评分仍有效，低于提醒阈值，且未命中本机名单。 |
+| ![浅色任务栏，黄点、评分已过期、延迟 128 ms](docs/taskbar-light.png) | 评分已过期。右侧绿色的 128 ms 是 Clash 的测速记录，与评分无关。 |
 
-![浅色任务栏，评分已过期](docs/taskbar-light.png)
+![出口从 203.0.113.8 变更为 198.51.100.24 的置顶提醒](docs/ip-change.png)
 
-![出口 IPv4 变更提醒](docs/ip-change.png)
+以上预览使用文档示例地址。点击提醒上的地址可展开记录，圆箭头用于重查，点「确认」关闭并清空本批记录。
 
-## 开始使用
+## 第一次运行
 
-运行 `ExitLens.exe`。程序使用当前用户的 Clash Verge Rev，无需额外安装 TrafficMonitor、Windhawk、.NET 或 VC++ 运行库。它在主屏任务栏上透明显示，不向资源管理器注入代码，也不改 Clash 配置。
+1. **检查环境。** 使用 Windows 11 x64，先在当前用户下启动 Clash Verge Rev。ExitLens 需要其本地 Mihomo 命名管道和 `mixed-port`。
+2. **下载并解压。** 选择 [ExitLens-0.9.0-win64.zip](https://github.com/3698688050-pixel/ExitLens/releases/download/v0.9.0-beta/ExitLens-0.9.0-win64.zip)，将整个压缩包解压到固定目录，运行 `ExitLens.exe`。程序免安装，当前版本未签名，可先[核对 SHA-256](docs/guide.md#verify)。
+3. **确认代理组。** 左键点击主屏任务栏文字或托盘图标。检查「主代理组」「节点」「出口 IPv4」和核实时间。默认跟随 `MATCH`，也可右键进入「设置与公司名单…」指定组名。
+4. **试一次重查。** 右键选择「立即检测」。核实成功后，可以复制出口 IPv4。首次成功会建立本次运行的比较基准。
 
-- 左键点击任务栏文字或通知区域图标可打开出口详情，查看组名、节点、IPv4、城市、网络类型、风险分和公司名单状态。出口核实、位置更新和风险评分分别计时。
-- 右键可立即检测、复制已核实的 IPv4、进入设置或退出。再次运行程序会打开已有实例的设置。设置里的“登录 Windows 时启动”默认关闭，使用当前用户的 Run 注册表项。移动程序前请先关掉自启动，在新位置重新打开后再启用。
-- 默认固定到任务栏最左侧，背景透明，文字随系统主题切换。识别到开始按钮时会按可用宽度裁短文字，空间不足以显示完整 IP 时移到任务栏上方左侧。点击文字、国旗或圆点查看详情。取消“固定在任务栏最左侧”可改回通知区域旁边。
-- 设置内的主代理组默认留空，取当前 Clash 运行配置的 `MATCH` 目标。可填写实际组名锁定该组。请勿填节点名。检测请求若未经过选定组，程序不会把其他出口当成该组的 IP，也不会修改分流规则。
+> **检测范围**　这里只能确认这一次 ipify 请求的 IPv4。不同网站的分流、IPv6 和负载均衡可能使用其他出口。绿色圆点也不能保证账号安全。
 
-## 报警
+## 按需要配置
 
-首次成功检测建立当前进程内的基准。任何后续 IPv4 变化都可置顶提醒，即使国家、城市和节点都没有变化。重启程序会重新建立基准。首次命中名单或高风险也会提醒。连续三次检测失败可单独提醒。报警不会断网。
+想离线阅读？[下载中文文档包](https://github.com/3698688050-pixel/ExitLens/releases/download/v0.9.0-beta/ExitLens-0.9.0-docs.zip)，解压后从 `README.md` 开始。
 
-屏幕顶部的提醒条使用不透明的纯黑直角背景，白字显示原 IP 和新 IP，国旗保留原色。遇到高风险、禁用名单或检测失败时优先显示原因。点击地址区可展开或收起详细记录，点击圆箭头重新检测。只有“确认”会关闭提醒，关闭时同时清空这批提醒记录。任务栏仍采用透明背景。
+| 我想做什么 | 从哪里开始 |
+| --- | --- |
+| 指定监控组、设置阈值、填写 IP 名单 | [设置与提醒](docs/guide.md#alerts) |
+| 只监控出口变化，不查询风险和位置 | [关掉第三方评分服务](docs/privacy.md#disable) |
+| 看懂黄点、断连和出口未确认 | [按提示排查](docs/troubleshooting.md) |
+| 迁移目录、升级或彻底卸载 | [升级与移除](docs/guide.md#upgrade) |
+| 了解请求去向、缓存和自启动 | [网络与隐私](docs/privacy.md) |
+| 从源码构建、测试或了解核验原理 | [开发文档](docs/development.md) |
 
-连续 3 次无法核对出口时提醒一次。短时恢复后又超时，仍视为同一次故障。至少两次成功核对相隔 45 秒以上，期间无失败，才会重新启用下一次故障提醒。IP 变化、名单命中和风险提醒独立判断。查询失败时任务栏不再同时展示历史延迟的绿色数字，点开详情可查看失败阶段、系统错误码和上次确认的 IP。相同节点查询失败后按 10、10、30、60 秒退避重试，最长约 60 秒。切换节点或手动重查会立即重新核对。
+## 数据和隐私
 
-公司名单默认空白，必须录入公司的实际 IP 或 CIDR 网段后才会命中。每行一条，允许 `#` 行内备注。以下是文档保留地址，仅做格式示意。
+默认通过 Clash 向 ipify 核实出口，并将核实的 IPv4 发送给 ProxyCheck 查询位置、类型和风险。**备用位置查询、磁盘缓存和登录启动默认关闭。** 公司名单只在本机匹配。首次启动就可能发生网络请求，请在使用前阅读[数据流和保存位置](docs/privacy.md)。
 
-```text
-192.0.2.7
-198.51.100.0/24  # 示例网段
-```
+## 反馈与许可
 
-风险分来自 ProxyCheck，默认阈值 90/100。机房标签本身不触发风险提醒。绿点表示有未过期的评分且未达到阈值、未命中本地名单。黄点表示评分未知、已过期或查询已关闭。红点表示本地名单或有效评分命中，灰点表示检测中或未核实。颜色不能保证账号安全。过期分数仅在详情中作为历史信息显示，不触发新的风险提醒。更新位置不会延长评分有效期。
+遇到问题时，请先看[故障排查](docs/troubleshooting.md)，再按[反馈模板](docs/troubleshooting.md#report)提交 [GitHub Issue](https://github.com/3698688050-pixel/ExitLens/issues/new)。公开截图前请遮挡真实 IP、节点名和公司名单。
 
-## 网络及隐私
-
-- 只支持 Windows 11 x64、当前用户的 Clash Verge Rev 本地命名管道和 mixed-port。空闲时约每 3 秒检查一次组内当前选择。发现节点变化、网络地址变化、休眠恢复时触发复查，平时约每 60 秒一次。第三方位置及评分查询在独立线程执行。Clash 和 ipify 请求本身仍有延迟，短暂切换可能漏报。
-- 延迟取自 Clash 当前所选节点的最新 `history` 记录。程序在检查代理组时同步读取，不主动发起测速。低于 200 ms 显示绿色，200 ms 及以上显示黄色。节点不可用、最近测速失败或本地 Clash 连接中断时显示红色“断连”。没有记录时显示灰色“未测速”。记录由 Clash 更新，可能早于当前时间。左侧圆点仍只表示 IP 风险或检测状态。
-- 通过 Clash 本地 HTTP 代理请求 `https://api.ipify.org/?format=json`。将该连接本地端口和目标域名与 Mihomo `/connections` 的链路核对。只有选定代理组出现在链路里才采用结果。该检测只涵盖这一请求的 IPv4，其他网站、不同分流规则、IPv6 以及负载均衡的其他出口可能有不同结果。
-- 默认将已核实的 IPv4 发送给 `https://proxycheck.io/v3/` 查询位置、用途和风险。备用位置查询默认关闭。开启后，缺少位置时会依次尝试向 `https://ipwho.is/` 和 `https://ipinfo.io/` 发送该 IPv4，得到位置后停止。备用服务不提供风险分。关闭 ProxyCheck 并保存后，风险提醒和备用查询一起关闭，ipify 核实和本机名单匹配仍会继续。已发出的请求无法撤回，旧任务的返回结果会被丢弃。
-- 位置和评分各自有效 6 小时，手动刷新时会重新请求超过 5 分钟的数据。查询失败按 10、20、45、120、300 秒退避，达到限额后等待 15 分钟。免费额度见 https://proxycheck.io/api/ 。
-- 设置保存在 `%LOCALAPPDATA%\ExitLens\settings.json`，名单只在本机匹配。默认只在内存中缓存。自愿开启磁盘缓存后，最多 128 个 IP 的位置、网络类型、评分、来源及时间保存在 `%LOCALAPPDATA%\ExitLens\meta-cache.json`。6 小时是数据有效期，磁盘记录会保留至被替换或手动清除。关闭磁盘缓存不会删除已有文件。勾选“清除旧缓存”并保存可清空内存和磁盘缓存，仍开启的查询和磁盘缓存可能立即写入新记录。旧版未单独记录时间的评分一律视为已过期。
-
-## 源码和构建
-
-内嵌国旗使用 [Flagpack Core 2.1.0](https://github.com/Yummygum/flagpack-core)，版权归 Yummygum，MIT 许可。源码包包含生成好的 `flags.bin`，常规构建无需 Python。如需重新生成，将该版本 npm 原包置于 `vendor/flagpack-core-2.1.0.tgz`，用带有 PyMuPDF 和 Pillow 的 Python 执行 `flags.py`。
-
-Windows x64，MinGW-w64 GCC 16、windres 和 PowerShell。在项目目录运行 `pwsh -File .\build.ps1` 即会生成 `out\ExitLens.exe` 并运行离线测试。使用 `-DDIAGNOSTICS` 单独编译 `network.cpp` 可测试本机代理组与两个外部接口。使用 `-DDELAY_DIAGNOSTICS` 可单独检查历史延迟解析和本机节点记录，不请求外部服务。
-
-任务栏定位改编自 [TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor/blob/master/TrafficMonitor/Win11TaskbarDlg.cpp)，版权归 zhongyang219，随附原始文件与 Anti-996 许可证。JSON 使用 [nlohmann/json 3.12.0](https://github.com/nlohmann/json/releases/tag/v3.12.0)，按 MIT 许可分发。程序也在设置的“开源许可”中内嵌上述许可。新增代码按随附的 Anti-996 许可证提供。
+ExitLens 使用 [Anti-996 许可证](LICENSE)。任务栏定位参考 [TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor)，另使用 nlohmann/json 和 Flagpack Core。详见[第三方许可](docs/development.md#licenses)。

@@ -20,6 +20,11 @@
 !/docs/taskbar-dark.png
 !/docs/taskbar-light.png
 !/docs/ip-change.png
+!/docs/icon.png
+!/docs/guide.md
+!/docs/privacy.md
+!/docs/troubleshooting.md
+!/docs/development.md
 !/vendor/
 /vendor/**
 !/vendor/TrafficMonitor-master/
